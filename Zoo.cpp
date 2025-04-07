@@ -140,9 +140,6 @@ void Zoo::processCommand(Command command){
         case CommandType::INVALID:
             std::cout << "[ERROR] Entered command not found!\n";
             break;
-        case CommandType::WRONG_PARAM:
-            std::cout << "[ERROR] Wrong number of parameters for this command!\n";
-            break;
         default:
             break;
     }
