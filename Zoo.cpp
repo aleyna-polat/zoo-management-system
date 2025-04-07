@@ -6,6 +6,9 @@
 #include "Aquarium.hpp"
 #include "Forest.hpp"
 
+//OpenAI. (2025). ChatGPT [Large language model].
+//https://chat.openai.com
+//begin
 Zoo::~Zoo() {
     std::vector<Enclosure*> deleted;
     for (int r = 0; r < height_; ++r) {
@@ -27,6 +30,7 @@ Zoo::~Zoo() {
         }
     }
 }
+//end
 
 
 Zoo::Zoo(std::string name, Shop& shop, int money, int width, int height)
@@ -194,16 +198,13 @@ void Zoo::printMap() const {
         std::cout << "\n";
     }
 
-    // FINAL bottom line (always full line)
+    // Final bottom line (full line)
     std::cout << "  +";
     for (int col = 0; col < width_; ++col) {
         std::cout << "---+";
     }
     std::cout << "\n";
 }
-
-
-
 
 void Zoo::commandInfo(const Command& command){
     const auto& parameters = command.getParameters();
@@ -249,8 +250,6 @@ void Zoo::commandInfo(const Command& command){
             animal->printInformation();
         }
     }
-
-
 }
 
 void Zoo::commandBuild(const Command& command) {
@@ -334,7 +333,6 @@ void Zoo::commandBuild(const Command& command) {
     if(Zoo::isMapActive())
         printMap();
 }
-
 
 
 void Zoo::commandBuy(const Command& command) {
@@ -433,6 +431,10 @@ void Zoo::commandRate(const Command& command) {
         printMap();
 }
 
+
+//OpenAI. (2025). ChatGPT [Large language model].
+//https://chat.openai.com
+//begin
 int Zoo::countNeighborForests(int base_row, int base_col, int width, int height) const {
     std::vector<Enclosure*> neighbor_forests;
 
@@ -463,5 +465,5 @@ int Zoo::countNeighborForests(int base_row, int base_col, int width, int height)
     }
     return neighbor_forests.size();
 }
-
+//end
 
