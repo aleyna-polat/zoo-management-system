@@ -21,9 +21,9 @@ bool Shop::tryLoadConfig(std::string path){
   while (std::getline(file, line)) {
     std::string name, type, age_str, other_str;
 
-    int cut1 = line.find(';');
-    int cut2 = line.find(';', cut1 + 1);
-    int cut3 = line.find(';', cut2 + 1);
+    std::string::size_type cut1 = line.find(';');
+    std::string::size_type cut2 = line.find(';', cut1 + 1);
+    std::string::size_type cut3 = line.find(';', cut2 + 1);
 
     if (cut1 == std::string::npos || cut2 == std::string::npos || cut3 == std::string::npos)
       continue;
@@ -108,9 +108,9 @@ void Shop::printInfo() const
     std::cout << "- Savanna:   1000 coins\n";
     std::cout << "- Forest:    3000 coins\n";
     std::cout << "- Aquarium: 10000 coins\n\n";
-
+    
+    std::cout << "We have the following animals for sale:\n";
     if (available_animals_.size() > 0) {
-      std::cout << "We have the following animals for sale:\n";
       for (size_t i = 0; i < available_animals_.size(); ++i) {
         Animal* a = available_animals_[i];
         std::cout << "- " << a->getDisplayString() << " \"" << a->getName() << "\": "

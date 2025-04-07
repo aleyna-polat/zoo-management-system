@@ -218,9 +218,9 @@ void Zoo::commandInfo(const Command& command){
     }
 
     std::cout << "Enclosure: " << e->getDisplayString() << "\n";
+    std::cout << "List of inhabitants:\n";
     const auto& animals = e->getAnimals();
-    if (!animals.empty()) {
-        std::cout << "List of inhabitants:\n";
+    if (!animals.empty()) {    
         for (const auto* animal : animals) {
             std::cout << "- ";
             animal->printInformation();
@@ -232,6 +232,7 @@ void Zoo::commandInfo(const Command& command){
 
 void Zoo::commandBuild(const Command& command) {
     const auto& p = command.getParameters();
+    
     if (p.size() != 5) {
         std::cout << "[ERROR] Wrong number of parameters for this command!\n";
         return;
@@ -239,24 +240,37 @@ void Zoo::commandBuild(const Command& command) {
 
     std::string type = p[0];
     int col, row, w, h;
-    if (!Utils::decimalStringToInt(p[1], col) || !Utils::decimalStringToInt(p[2], row)) {
+
+    bool isValidCol = Utils::decimalStringToInt(p[1], col);
+    bool isValidRow = Utils::decimalStringToInt(p[2], row);
+    bool isValidWidth = Utils::decimalStringToInt(p[3], w);
+    bool isValidHeight = Utils::decimalStringToInt(p[4], h);
+    
+    if (!isValidCol || !isValidRow) {
         std::cout << "[ERROR] Invalid field position!\n";
         return;
     }
-    if (!Utils::decimalStringToInt(p[3], w) || !Utils::decimalStringToInt(p[4], h) || w <= 0 || h <= 0) {
+    
+    if (!isValidWidth || !isValidHeight || w <= 0 || h <= 0) {
         std::cout << "[ERROR] Invalid width or height!\n";
         return;
     }
 
+
+    if (col <= 0 || row <= 0) {
+        std::cout << "[ERROR] Invalid field position!\n";
+        return;
+    }
+
     col--; row--;
-    if (col < 0 || row < 0 || col + w > width_ || row + h > height_) {
+    if (col + w > width_ || row + h > height_) {
         std::cout << "[ERROR] Enclosure does not fit!\n";
         return;
     }
 
-    for (int r = row; r < row + h; ++r) {
-        for (int c = col; c < col + w; ++c) {
-            if (enclosures_[r][c]) {
+    for (int i = row; i < row + h; ++i) {
+        for (int j = col; j < col + w; ++j) {
+            if (enclosures_[i][j]) {
                 std::cout << "[ERROR] Enclosure does not fit!\n";
                 return;
             }
@@ -264,9 +278,12 @@ void Zoo::commandBuild(const Command& command) {
     }
 
     int cost = 0;
-    if (type == "savanna") cost = 1000 * w * h;
-    else if (type == "forest") cost = 3000 * w * h;
-    else if (type == "aquarium") cost = 10000 * w * h;
+    if (type == "savanna") 
+        cost = 1000 * w * h;
+    else if (type == "forest") 
+        cost = 3000 * w * h;
+    else if (type == "aquarium") 
+        cost = 10000 * w * h;
     else {
         std::cout << "[ERROR] No enclosure with given type!\n";
         return;
@@ -282,13 +299,14 @@ void Zoo::commandBuild(const Command& command) {
     else if (type == "forest") e = new Forest(col, row, w, h);
     else if (type == "aquarium") e = new Aquarium(col, row, w, h);
 
-    for (int r = row; r < row + h; ++r) {
-        for (int c = col; c < col + w; ++c) {
-            enclosures_[r][c] = e;
+    for (int i = row; i < row + h; ++i) {
+        for (int j = col; j < col + w; ++j) {
+            enclosures_[i][j] = e;
         }
     }
 
     money_ -= cost;
+
     if(Zoo::isMapActive())
         printMap();
 }
@@ -304,12 +322,16 @@ void Zoo::commandBuy(const Command& command) {
 
     std::string name = p[0];
     int col, row;
-    if (!Utils::decimalStringToInt(p[1], col) || !Utils::decimalStringToInt(p[2], row)) {
+    bool isValidCol = Utils::decimalStringToInt(p[1], col);
+    bool isValidRow = Utils::decimalStringToInt(p[2], row);
+
+    if (!isValidCol || !isValidRow) {
         std::cout << "[ERROR] Invalid field position!\n";
         return;
     }
 
     col--; row--;
+
     if (col < 0 || col >= width_ || row < 0 || row >= height_) {
         std::cout << "[ERROR] Invalid field position!\n";
         return;
@@ -355,25 +377,30 @@ void Zoo::commandRate(const Command& command) {
         return;
     }
 
-    std::vector<Enclosure*> unique;
+    std::vector<Enclosure*> counted;
     int total = 0;
 
     std::cout << "Individual ratings of enclosures:\n";
+
     for (int r = 0; r < height_; ++r) {
         for (int c = 0; c < width_; ++c) {
-            Enclosure* e = enclosures_[r][c];
-            if (!e) continue;
+            Enclosure* current = enclosures_[r][c];
+            if (!current) continue;
 
             bool seen = false;
-            for (Enclosure* u : unique) {
-                if (u == e) { seen = true; break; }
+            for (Enclosure* u : counted) {
+                if (u == current) { 
+                    seen = true; 
+                    break; 
+                }
             }
             if (seen) continue;
 
-            unique.push_back(e);
-            int score = e->calculateRating(*this);
+            counted.push_back(current);
+            int score = current->calculateRating(*this);
             total += score;
-            std::cout << "- " << e->getDisplayString() << " (" << e->getBaseColumn() + 1 << "/" << e->getBaseRow() + 1 << "): " << score << "\n";
+            std::cout << "- " << current->getDisplayString() << " (" << current->getBaseColumn() + 1 
+                        << "/" << current->getBaseRow() + 1 << "): " << score << "\n";
         }
     }
 
