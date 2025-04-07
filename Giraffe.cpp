@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include "Giraffe.hpp"
 
 AnimalType Giraffe::getType() const 
@@ -13,12 +14,10 @@ std::string Giraffe::getDisplayString() const
 
 void Giraffe::printInformation() const
 {
-  int int_part = (int)neck_height_;
-  int fraction = (int)((neck_height_ - int_part) * 100);
-  float neck_height_two_decimal = int_part + 0.01 * fraction;
 
-  std::cout << "Giraffe \"" << name_ << "\" of age " << age_
-            << ": Neck height is " << neck_height_two_decimal << " m!\n" ;
+  std::cout << std::fixed << std::setprecision(2)
+            << "Giraffe \"" << name_ << "\" of age " << age_
+            << ": Neck height is " << neck_height_ << " m!\n" ;
 }
 
 int Giraffe::getPrice() const {

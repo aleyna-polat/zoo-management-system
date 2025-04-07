@@ -1,6 +1,6 @@
 #include "Command.hpp"
 
-CommandType stringToCommandType(std::string& str){
+CommandType stringToCommandType(const std::string& str){
   if (str == "shop") return CommandType::SHOP;
   if (str == "info") return CommandType::INFO;
   if (str == "map") return CommandType::MAP;
@@ -12,6 +12,11 @@ CommandType stringToCommandType(std::string& str){
 }
 
 Command::Command(std::vector<std::string>& input){
+  if (input.empty()) {
+      type_ = CommandType::WRONG_PARAM;
+      return;
+  }
+  
   type_ = stringToCommandType(input.at(0));
 
   for(size_t i = 1; i < input.size(); i++){

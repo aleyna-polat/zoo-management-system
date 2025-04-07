@@ -31,8 +31,8 @@ int Forest::calculateRating(const Zoo& zoo) const
       rating += 2;
   }
 
-  if (base_row_ == 1 || base_column_ == 1 || (base_row_ + height_ - 1) == zoo.getHeight() ||
-        (base_column_ + width_ - 1) == zoo.getWidth())
+  if (base_row_ == 0 || base_column_ == 0 || (base_row_ + height_) == zoo.getHeight() ||
+      (base_column_ + width_) == zoo.getWidth())
     rating*= 2;
 
   return rating;

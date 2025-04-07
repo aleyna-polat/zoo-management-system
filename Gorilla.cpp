@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include "Gorilla.hpp"
 
 AnimalType Gorilla::getType() const 
@@ -13,12 +14,9 @@ std::string Gorilla::getDisplayString() const
     
 void Gorilla::printInformation() const 
 {
-  int int_part = (int)weight_;
-  int fraction = (int)((weight_ - int_part) * 100);
-  float weight_two_decimal = int_part + 0.01 * fraction;
-
-  std::cout << "Gorilla \"" << name_ << "\" of age " << age_
-            << ": Weight is " << weight_two_decimal << " kg!\n";
+  std::cout << std::fixed << std::setprecision(2)
+            << "Gorilla \"" << name_ << "\" of age " << age_
+            << ": Weight is " << weight_ << " kg!\n";
 }
 
 int Gorilla::getPrice() const {
@@ -27,7 +25,7 @@ int Gorilla::getPrice() const {
   return (int)(2000 - a);
 }
 
-int Gorilla::getWeight() const {
+float Gorilla::getWeight() const {
     return weight_;
 }
 

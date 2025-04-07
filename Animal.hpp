@@ -19,7 +19,7 @@ class Animal{
   public:
     Animal(std::string name, int age): name_{name}, age_{age}{}
     Animal(const Animal &a) = delete;
-    virtual ~Animal(){}
+    virtual ~Animal() = default;
 
     virtual AnimalType getType() const = 0;
     virtual std::string getDisplayString() const = 0;

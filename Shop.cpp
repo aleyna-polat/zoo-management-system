@@ -7,6 +7,13 @@
 #include "Gorilla.hpp"
 #include "Dolphin.hpp"
 
+Shop::~Shop() {
+    for (Animal* a : available_animals_) {
+        delete a;
+    }
+}
+
+
 bool Shop::tryLoadConfig(std::string path){
   std::ifstream file(path);
   if(!file.is_open()) return false;
@@ -21,9 +28,9 @@ bool Shop::tryLoadConfig(std::string path){
   while (std::getline(file, line)) {
     std::string name, type, age_str, other_str;
 
-    std::string::size_type cut1 = line.find(';');
-    std::string::size_type cut2 = line.find(';', cut1 + 1);
-    std::string::size_type cut3 = line.find(';', cut2 + 1);
+    auto cut1 = line.find(';');
+    auto cut2 = line.find(';', cut1 + 1);
+    auto cut3 = line.find(';', cut2 + 1);
 
     if (cut1 == std::string::npos || cut2 == std::string::npos || cut3 == std::string::npos)
       continue;
@@ -34,26 +41,27 @@ bool Shop::tryLoadConfig(std::string path){
     other_str = line.substr(cut3 + 1);
 
     int age;
-    Utils::decimalStringToInt(age_str, age);
+    if(!Utils::decimalStringToInt(age_str, age)) continue;
+
     Animal* animal = nullptr;
 
     if (type == "Lion") {
       int mane;
-      Utils::decimalStringToInt(other_str, mane);
+      if (!Utils::decimalStringToInt(other_str, mane)) continue;
       animal = new Lion(name, age, mane);
             
     } else if (type == "Giraffe") {
       float neck;
-      Utils::decimalStringToFloat(other_str, neck);
+      if (!Utils::decimalStringToFloat(other_str, neck)) continue;
       animal = new Giraffe(name, age, neck);
             
     } else if (type == "Gorilla") {
       float weight;
-      Utils::decimalStringToFloat(other_str, weight);
+      if (!Utils::decimalStringToFloat(other_str, weight)) continue;
       animal = new Gorilla(name, age, weight);
     } else if (type == "Dolphin") {
       int fish;
-      Utils::decimalStringToInt(other_str, fish);
+      if (!Utils::decimalStringToInt(other_str, fish)) continue;
       animal = new Dolphin(name, age, fish);        
     }
 
@@ -70,7 +78,7 @@ void Shop::buy(Animal* animal)
   for(size_t i = 0; i < available_animals_.size(); i++){
     if(available_animals_[i] == animal){
       available_animals_.erase(available_animals_.begin()+i);
-      break;
+      return;
     }
   }  
 }

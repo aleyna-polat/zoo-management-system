@@ -8,7 +8,7 @@ class Aquarium : public Enclosure{
       : Enclosure{base_column, base_row, width, height} {}
 
     Aquarium(const Aquarium &a) = delete;
-    ~Aquarium() override {};
+    ~Aquarium() override = default;
 
     EnclosureType getType() const override;
     std::string getDisplayString() const override;

@@ -17,7 +17,7 @@ class Gorilla : public Animal{
     void printInformation() const override;
     int getPrice() const override;
 
-    int getWeight() const;
+    float getWeight() const;
     void setWeight(float weight);
 };
 

@@ -24,7 +24,7 @@ class Enclosure{
     Enclosure(int base_column, int base_row, int width, int height)
       :base_column_(base_column), base_row_(base_row), width_(width), height_(height) {}
     Enclosure(const Enclosure &e) = delete;
-    virtual ~Enclosure(){}
+    virtual ~Enclosure();
 
     virtual EnclosureType getType() const = 0;
     virtual std::string getDisplayString() const = 0;

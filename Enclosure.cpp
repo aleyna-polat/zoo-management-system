@@ -1,6 +1,11 @@
 #include <iostream>
 #include "Enclosure.hpp"
 
+Enclosure::~Enclosure() {
+    for (auto a : animals_)
+        delete a;
+}
+
 std::string Enclosure::getFieldString(int column, int row) const
 {
   int index = (row - base_row_) * width_ + (column - base_column_);

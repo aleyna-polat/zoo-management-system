@@ -7,7 +7,7 @@ class Forest : public Enclosure{
     Forest(int base_column, int base_row, int width, int height)
       :Enclosure{base_column, base_row, width, height} {}
     Forest(const Forest &f) = delete;
-    ~Forest() override {};
+    ~Forest() override = default;
 
     EnclosureType getType() const override;
     std::string getDisplayString() const override;

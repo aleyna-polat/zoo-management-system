@@ -22,7 +22,7 @@ class Zoo{
   public:
     Zoo(std::string name, Shop& shop, int money, int width, int height);
     Zoo(const Zoo &z) = delete;
-    ~Zoo(){}
+    ~Zoo();
 
     void processCommand(Command command);
 

@@ -8,7 +8,7 @@ class Savanna : public Enclosure{
     Savanna(int base_column, int base_row, int width, int height)
       :Enclosure{base_column, base_row, width, height} {}
     Savanna(const Savanna &s) = delete;
-    ~Savanna() override {};
+    ~Savanna() override = default;
 
     EnclosureType getType() const override;
     std::string getDisplayString() const override;

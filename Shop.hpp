@@ -12,7 +12,7 @@ class Shop{
   public:
     Shop(){}
     Shop(const Shop& s) = delete;
-    ~Shop(){}
+    ~Shop();
 
     bool tryLoadConfig(std::string path);
     void buy(Animal* animal);

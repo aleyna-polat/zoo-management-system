@@ -6,6 +6,29 @@
 #include "Aquarium.hpp"
 #include "Forest.hpp"
 
+Zoo::~Zoo() {
+    std::vector<Enclosure*> deleted;
+    for (int r = 0; r < height_; ++r) {
+        for (int c = 0; c < width_; ++c) {
+            Enclosure* e = enclosures_[r][c];
+            if (e) {
+                bool already_deleted = false;
+                for (Enclosure* d : deleted) {
+                    if (d == e) {
+                        already_deleted = true;
+                        break;
+                    }
+                }
+                if (!already_deleted) {
+                    deleted.push_back(e);
+                    delete e;
+                }
+            }
+        }
+    }
+}
+
+
 Zoo::Zoo(std::string name, Shop& shop, int money, int width, int height)
     : name_(name), shop_(shop), money_(money), width_(width), height_(height), map_active_(true)
     {
@@ -257,7 +280,7 @@ void Zoo::commandBuild(const Command& command) {
     }
 
 
-    if (col <= 0 || row <= 0) {
+    if (col < 1 || row < 1) {
         std::cout << "[ERROR] Invalid field position!\n";
         return;
     }
