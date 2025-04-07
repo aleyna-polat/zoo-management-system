@@ -137,9 +137,6 @@ void Zoo::processCommand(Command command){
         case CommandType::RATE:
             commandRate(command);
             break;
-        case CommandType::INVALID:
-            std::cout << "[ERROR] Entered command not found!\n";
-            break;
         default:
             break;
     }
