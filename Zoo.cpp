@@ -137,6 +137,12 @@ void Zoo::processCommand(Command command){
         case CommandType::RATE:
             commandRate(command);
             break;
+        case CommandType::INVALID:
+            std::cout << "[ERROR] Entered command not found!\n";
+            break;
+        case CommandType::WRONG_PARAM:
+            std::cout << "[ERROR] Wrong number of parameters for this command!\n";
+            break;
         default:
             break;
     }
@@ -268,8 +274,18 @@ void Zoo::commandBuild(const Command& command) {
     bool isValidRow = Utils::decimalStringToInt(p[2], row);
     bool isValidWidth = Utils::decimalStringToInt(p[3], w);
     bool isValidHeight = Utils::decimalStringToInt(p[4], h);
+
+    if(type != "savanna" && type != "forest" && type != "aquarium"){
+        std::cout << "[ERROR] No enclosure with given type!\n";
+        return;
+    }
     
     if (!isValidCol || !isValidRow) {
+        std::cout << "[ERROR] Invalid field position!\n";
+        return;
+    }
+
+    if (col < 1 || row < 1) {
         std::cout << "[ERROR] Invalid field position!\n";
         return;
     }
@@ -277,15 +293,23 @@ void Zoo::commandBuild(const Command& command) {
     if (!isValidWidth || !isValidHeight || w <= 0 || h <= 0) {
         std::cout << "[ERROR] Invalid width or height!\n";
         return;
-    }
+    }    
 
+    col--; row--;
 
-    if (col < 1 || row < 1) {
-        std::cout << "[ERROR] Invalid field position!\n";
+    int cost = 0;
+    if (type == "savanna") 
+        cost = 1000 * w * h;
+    else if (type == "forest") 
+        cost = 3000 * w * h;
+    else if (type == "aquarium") 
+        cost = 10000 * w * h;
+
+    if (money_ < cost) {
+        std::cout << "[ERROR] There is not enough money!\n";
         return;
     }
 
-    col--; row--;
     if (col + w > width_ || row + h > height_) {
         std::cout << "[ERROR] Enclosure does not fit!\n";
         return;
@@ -298,23 +322,6 @@ void Zoo::commandBuild(const Command& command) {
                 return;
             }
         }
-    }
-
-    int cost = 0;
-    if (type == "savanna") 
-        cost = 1000 * w * h;
-    else if (type == "forest") 
-        cost = 3000 * w * h;
-    else if (type == "aquarium") 
-        cost = 10000 * w * h;
-    else {
-        std::cout << "[ERROR] No enclosure with given type!\n";
-        return;
-    }
-
-    if (money_ < cost) {
-        std::cout << "[ERROR] There is not enough money!\n";
-        return;
     }
 
     Enclosure* e = nullptr;
@@ -348,6 +355,12 @@ void Zoo::commandBuy(const Command& command) {
     bool isValidCol = Utils::decimalStringToInt(p[1], col);
     bool isValidRow = Utils::decimalStringToInt(p[2], row);
 
+    Animal* a = shop_.getAnimal(name);
+    if (!a) {
+        std::cout << "[ERROR] No animal with given name in the shop!\n";
+        return;
+    }
+
     if (!isValidCol || !isValidRow) {
         std::cout << "[ERROR] Invalid field position!\n";
         return;
@@ -360,20 +373,14 @@ void Zoo::commandBuy(const Command& command) {
         return;
     }
 
+    if (money_ < a->getPrice()) {
+        std::cout << "[ERROR] There is not enough money!\n";
+        return;
+    }
+
     Enclosure* e = enclosures_[row][col];
     if (!e) {
         std::cout << "[ERROR] Field is not part of an enclosure!\n";
-        return;
-    }
-
-    Animal* a = shop_.getAnimal(name);
-    if (!a) {
-        std::cout << "[ERROR] No animal with given name in the shop!\n";
-        return;
-    }
-
-    if (money_ < a->getPrice()) {
-        std::cout << "[ERROR] There is not enough money!\n";
         return;
     }
 
